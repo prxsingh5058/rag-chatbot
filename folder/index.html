@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Strengths Masters Chatbot</title>
+    <title>Strengths Masters Assistant</title>
 
     <style>
 
@@ -35,7 +35,7 @@
             right: 20px;
 
             width: 380px;
-            height: 550px;
+            height: 600px;
 
             background: white;
 
@@ -73,7 +73,7 @@
             background: #CCFBF1;
             color: #0F766E;
 
-            padding: 8px 12px;
+            padding: 6px 10px;
 
             border-radius: 20px;
 
@@ -83,7 +83,7 @@
 
         /* Messages */
         #chat-messages {
-            height: 400px;
+            height: 380px;
 
             overflow-y: auto;
 
@@ -117,6 +117,39 @@
             align-self: flex-end;
         }
 
+        /* Input area */
+        #input-area {
+            display: flex;
+
+            gap: 8px;
+
+            padding: 10px;
+
+            border-top: 1px solid #eee;
+        }
+
+        #user-input {
+            flex: 1;
+
+            padding: 8px;
+
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        #send-btn {
+            background: #0F766E;
+            color: white;
+
+            border: none;
+
+            padding: 8px 12px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+        }
+
     </style>
 </head>
 
@@ -128,7 +161,6 @@
             Strengths Masters Assistant
         </div>
 
-        <!-- QUICK ACTIONS -->
         <div id="quick-actions">
 
             <button class="quick-btn">Students</button>
@@ -139,19 +171,25 @@
 
         </div>
 
-        <!-- CHAT AREA -->
         <div id="chat-messages">
 
             <div class="bot-message">
                 Hello! Welcome to Strengths Masters.
-                How can we help you today?
             </div>
+
+        </div>
+
+        <!-- INPUT -->
+        <div id="input-area">
+
+            <input type="text" id="user-input" placeholder="Type your question...">
+
+            <button id="send-btn">Send</button>
 
         </div>
 
     </div>
 
-    <!-- FLOAT BUTTON -->
     <button id="chat-button">💬</button>
 
     <script>
@@ -162,6 +200,16 @@
         const chatWindow =
             document.getElementById("chat-window");
 
+        const chatMessages =
+            document.getElementById("chat-messages");
+
+        const userInput =
+            document.getElementById("user-input");
+
+        const sendBtn =
+            document.getElementById("send-btn");
+
+        /* OPEN & CLOSE CHAT */
         chatButton.addEventListener("click", () => {
 
             if (chatWindow.style.display === "none") {
@@ -170,6 +218,52 @@
                 chatWindow.style.display = "none";
             }
 
+        });
+
+
+        function addUserMessage(text) {
+
+            const div = document.createElement("div");
+            div.className = "user-message";
+            div.textContent = text;
+            chatMessages.appendChild(div);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addBotMessage(text) {
+
+            const div = document.createElement("div");
+            div.className = "bot-message";
+            div.textContent = text;
+            chatMessages.appendChild(div);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        /* SEND MESSAGE */
+        function sendMessage() {
+
+            const text = userInput.value.trim();
+
+            if (!text) return;
+
+            addUserMessage(text);
+
+            userInput.value = "";
+
+            // demo reply
+            setTimeout(() => {
+                addBotMessage("Got it. (Backend not connected yet)");
+            }, 600);
+        }
+
+        sendBtn.addEventListener("click", sendMessage);
+
+        userInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                sendMessage();
+            }
         });
 
     </script>
