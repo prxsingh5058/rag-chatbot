@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Strengths Masters Demo</title>
+    <title>Strengths Masters Assistant</title>
 
     <style>
 
@@ -125,6 +125,40 @@
             cursor: pointer;
         }
 
+        #send-btn:disabled,
+        #user-input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* typing dots */
+        .typing {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: #666;
+            border-radius: 50%;
+            animation: blink 1.2s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes blink {
+            0%, 80%, 100% { opacity: 0.2; }
+            40% { opacity: 1; }
+        }
+
     </style>
 </head>
 
@@ -168,17 +202,23 @@ const chatMessages = document.getElementById("chat-messages");
 const userInput = document.getElementById("user-input");
 const sendBtn = document.getElementById("send-btn");
 
-/* OPEN / CLOSE */
+let isLoading = false;
+
+/* OPEN CHAT */
 chatButton.addEventListener("click", () => {
 
     chatWindow.style.display =
-        chatWindow.style.display === "none"
-        ? "block"
-        : "none";
+        chatWindow.style.display === "block"
+        ? "none"
+        : "block";
+
+    if(chatWindow.style.display === "block"){
+        userInput.focus();
+    }
 
 });
 
-/* UI HELPERS */
+/* USER MESSAGE */
 function addUserMessage(text){
     const div = document.createElement("div");
     div.className = "user-message";
@@ -187,28 +227,52 @@ function addUserMessage(text){
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+/* BOT MESSAGE */
 function addBotMessage(text){
     const div = document.createElement("div");
     div.className = "bot-message";
-    div.innerHTML = text;
+    div.textContent = text;
     chatMessages.appendChild(div);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-/* SEND TO FASTAPI */
+/* TYPING INDICATOR */
+function addTypingIndicator(){
+    const div = document.createElement("div");
+    div.className = "bot-message typing";
+    div.innerHTML = `
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    `;
+    div.id = "typing";
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+/* REMOVE TYPING */
+function removeTyping(){
+    const typing = document.getElementById("typing");
+    if(typing) typing.remove();
+}
+
+/* SEND MESSAGE */
 async function sendMessage(){
+
+    if(isLoading) return;
 
     const text = userInput.value.trim();
     if(!text) return;
 
+    isLoading = true;
+
     addUserMessage(text);
     userInput.value = "";
 
-    // loading state
-    const loadingId = document.createElement("div");
-    loadingId.className = "bot-message";
-    loadingId.textContent = "Thinking...";
-    chatMessages.appendChild(loadingId);
+    userInput.disabled = true;
+    sendBtn.disabled = true;
+
+    addTypingIndicator();
 
     try{
 
@@ -224,17 +288,20 @@ async function sendMessage(){
 
         const data = await response.json();
 
-        loadingId.remove();
-
+        removeTyping();
         addBotMessage(data.answer);
 
     }catch(err){
 
-        loadingId.remove();
-
+        removeTyping();
         addBotMessage("Server error. Please try again.");
 
-        console.error(err);
+    }finally{
+
+        isLoading = false;
+        userInput.disabled = false;
+        sendBtn.disabled = false;
+        userInput.focus();
     }
 }
 
