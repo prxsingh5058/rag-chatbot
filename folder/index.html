@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Strengths Masters Assistant</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        #chat-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+
+            width: 70px;
+            height: 70px;
+
+            border: none;
+            border-radius: 50%;
+
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+
+            width: 380px;
+            height: 550px;
+
+            border: 1px solid #ccc;
+            border-radius: 15px;
+
+            background: white;
+
+            display: none;
+
+            overflow-y: auto;
+        }
+
+        #chat-header {
+            padding: 15px;
+            font-weight: bold;
+            border-bottom: 1px solid #ccc;
+        }
+
+        #chat-body {
+            padding: 15px;
+        }
+
+        .menu-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+
+            cursor: pointer;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="chat-window">
+
+        <div id="chat-header">
+            Strengths Masters Assistant
+        </div>
+
+        <div id="chat-body">
+        </div>
+
+    </div>
+
+    <button id="chat-button">💬</button>
+
+    <script>
+
+        const chatButton = document.getElementById("chat-button");
+        const chatWindow = document.getElementById("chat-window");
+        const chatBody = document.getElementById("chat-body");
+
+        function showMainMenu() {
+
+            chatBody.innerHTML = `
+                <p>Hello! Welcome to Strengths Masters.</p>
+
+                <p>How can we help you today?</p>
+
+                <button class="menu-btn" id="students-btn">
+                    For Students
+                </button>
+
+                <button class="menu-btn" id="org-btn">
+                    For Organisations
+                </button>
+
+                <button class="menu-btn" id="insights-btn">
+                    Insights
+                </button>
+
+                <button class="menu-btn" id="call-btn">
+                    Book a Call
+                </button>
+
+                <button class="menu-btn" id="shipping-btn">
+                    Shipping, Exchange & Cancellation
+                </button>
+
+                <button class="menu-btn" id="other-btn">
+                    Other Questions
+                </button>
+            `;
+
+            attachButtonEvents();
+        }
+
+        function attachButtonEvents() {
+
+            document.getElementById("students-btn").onclick = () => {
+
+                chatBody.innerHTML = `
+                    <h3>For Students</h3>
+
+                    <p>
+                        Explore student programs, assessments,
+                        mentoring and career guidance.
+                    </p>
+
+                    <button class="back-btn" onclick="showMainMenu()">
+                        Back
+                    </button>
+                `;
+            };
+
+            document.getElementById("org-btn").onclick = () => {
+
+                chatBody.innerHTML = `
+                    <h3>For Organisations</h3>
+
+                    <p>
+                        Explore organisational consulting,
+                        assessments and workforce solutions.
+                    </p>
+
+                    <button class="back-btn" onclick="showMainMenu()">
+                        Back
+                    </button>
+                `;
+            };
+
+            document.getElementById("insights-btn").onclick = () => {
+
+                chatBody.innerHTML = `
+                    <h3>Insights</h3>
+
+                    <p>
+                        Case studies, reports, blogs and magazines.
+                    </p>
+
+                    <button class="back-btn" onclick="showMainMenu()">
+                        Back
+                    </button>
+                `;
+            };
+
+            document.getElementById("call-btn").onclick = () => {
+
+                chatBody.innerHTML = `
+                    <h3>Book a Call</h3>
+
+                    <p>
+                        Visit the booking page to schedule a call
+                        with the team.
+                    </p>
+
+                    <button class="back-btn" onclick="showMainMenu()">
+                        Back
+                    </button>
+                `;
+            };
+
+            document.getElementById("shipping-btn").onclick = () => {
+
+                chatBody.innerHTML = `
+                    <h3>Shipping, Exchange & Cancellation</h3>
+
+                    <p>
+                        View shipping timelines, exchange policies
+                        and cancellation information.
+                    </p>
+
+                    <button class="back-btn" onclick="showMainMenu()">
+                        Back
+                    </button>
+                `;
+            };
+
+            document.getElementById("other-btn").onclick = () => {
+
+                chatBody.innerHTML = `
+                    <h3>Ask a Question</h3>
+
+                    <p>
+                        This is where we'll connect your FastAPI
+                        chatbot next.
+                    </p>
+
+                    <button class="back-btn" onclick="showMainMenu()">
+                        Back
+                    </button>
+                `;
+            };
+
+        }
+
+        chatButton.addEventListener("click", () => {
+
+            if (chatWindow.style.display === "none") {
+
+                chatWindow.style.display = "block";
+
+                if (chatBody.innerHTML.trim() === "") {
+                    showMainMenu();
+                }
+
+            } else {
+
+                chatWindow.style.display = "none";
+
+            }
+
+        });
+
+        window.showMainMenu = showMainMenu;
+
+    </script>
+
+</body>
+</html>
