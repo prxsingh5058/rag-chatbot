@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Strengths Masters Assistant</title>
+<title>Strengths Masters Demo</title>
 
 <style>
 
@@ -13,7 +13,7 @@ body {
     margin: 0;
 }
 
-/* Floating button */
+/* CHAT BUTTON */
 #chat-button {
     position: fixed;
     bottom: 20px;
@@ -34,14 +34,14 @@ body {
     box-shadow: 0 6px 18px rgba(0,0,0,0.2);
 }
 
-/* Chat window */
+/* WINDOW */
 #chat-window {
     position: fixed;
     bottom: 90px;
     right: 20px;
 
     width: 380px;
-    height: 600px;
+    height: 620px;
 
     background: white;
 
@@ -53,7 +53,7 @@ body {
     overflow: hidden;
 }
 
-/* Header */
+/* HEADER */
 #chat-header {
     padding: 14px;
     background: #0F766E;
@@ -61,12 +61,36 @@ body {
     font-weight: bold;
 }
 
-/* Messages */
+/* QUICK ACTIONS */
+#quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    background: #f9fafb;
+}
+
+.quick-btn {
+    font-size: 11px;
+    padding: 6px 10px;
+
+    border: none;
+    border-radius: 20px;
+
+    background: #CCFBF1;
+    color: #0F766E;
+
+    cursor: pointer;
+}
+
+/* CHAT AREA */
 #chat-messages {
-    height: 420px;
+    height: 380px;
     overflow-y: auto;
 
-    padding: 15px;
+    padding: 12px;
 
     display: flex;
     flex-direction: column;
@@ -91,7 +115,7 @@ body {
     align-self: flex-end;
 }
 
-/* Input */
+/* INPUT */
 #input-area {
     display: flex;
     gap: 8px;
@@ -102,8 +126,8 @@ body {
 
 #user-input {
     flex: 1;
-
     padding: 10px;
+
     border: 1px solid #ccc;
     border-radius: 8px;
 }
@@ -119,15 +143,47 @@ body {
     cursor: pointer;
 }
 
-/* Mobile */
-@media (max-width: 480px) {
+/* SUB BUTTONS */
+.sub-btn {
+    width: 100%;
+    margin-top: 6px;
 
-    #chat-window {
-        width: 95vw;
-        height: 80vh;
-        right: 2.5vw;
-    }
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
 
+    background: #ECFDF5;
+    color: #0F766E;
+
+    cursor: pointer;
+}
+
+/* TYPING DOTS */
+.typing {
+    display: inline-block;
+    padding: 6px 10px;
+}
+
+.typing span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 3px;
+    background: #888;
+    border-radius: 50%;
+    animation: blink 1.2s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% { opacity: 0.2; }
+    40% { opacity: 1; }
 }
 
 </style>
@@ -135,11 +191,18 @@ body {
 
 <body>
 
-<!-- CHAT -->
 <div id="chat-window">
 
-    <div id="chat-header">
-        Strengths Masters Assistant
+    <div id="chat-header">Strengths-Bot</div>
+
+    <div id="quick-actions">
+
+        <button class="quick-btn" onclick="handleQuickAction('students')">Students</button>
+        <button class="quick-btn" onclick="handleQuickAction('org')">Organisations</button>
+        <button class="quick-btn" onclick="handleInsights()">Insights</button>
+        <button class="quick-btn" onclick="handleQuickAction('contact')">Contact</button>
+        <button class="quick-btn" onclick="handleQuickAction('policies')">Policies</button>
+
     </div>
 
     <div id="chat-messages"></div>
@@ -163,104 +226,193 @@ const chatMessages = document.getElementById("chat-messages");
 const userInput = document.getElementById("user-input");
 const sendBtn = document.getElementById("send-btn");
 
-/* CHAT HISTORY */
 let chatHistory = [];
 
-/* OPEN / CLOSE */
+/* OPEN CHAT */
 chatButton.addEventListener("click", () => {
-
-    const isOpen =
-        chatWindow.style.display === "block";
-
-    chatWindow.style.display =
-        isOpen ? "none" : "block";
+    const isOpen = chatWindow.style.display === "block";
+    chatWindow.style.display = isOpen ? "none" : "block";
 
     if (!isOpen && chatMessages.children.length === 0) {
-
-        addBotMessage(
-            "Hello! Welcome to Strengths Masters. How can we help you?"
-        );
+        addBotMessage("Hello! Welcome to Strengths Masters. How can we help you?");
     }
 
     if (!isOpen) userInput.focus();
-
 });
 
-/* UI HELPERS */
+/* =========================
+   TYPING INDICATOR
+========================= */
+
+function showTypingIndicator() {
+    const div = document.createElement("div");
+    div.className = "bot-message typing";
+    div.id = "typing-indicator";
+
+    div.innerHTML = `
+        <span></span><span></span><span></span>
+    `;
+
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function removeTypingIndicator() {
+    const el = document.getElementById("typing-indicator");
+    if (el) el.remove();
+}
+
+/* QUICK ACTIONS */
+function handleQuickAction(type){
+
+    const data = {
+        students: {
+            msg: "I want student information.",
+            reply: "Here are student programs and services.",
+            link: "https://www.strengthsmasters.com/strengths-for-students/"
+        },
+        org: {
+            msg: "I want organisational solutions.",
+            reply: "Here are our organisational offerings.",
+            link: "https://www.strengthsmasters.com/strengths-for-organisations/"
+        },
+        contact: {
+            msg: "I want to contact support.",
+            reply: "You can contact us here.",
+            link: "https://www.strengthsmasters.com/contact-us/"
+        },
+        policies: {
+            msg: "Show policies.",
+            reply: "Policy details will be shared soon."
+        }
+    };
+
+    const item = data[type];
+
+    addUserMessage(item.msg);
+
+    showTypingIndicator();
+
+    setTimeout(() => {
+        removeTypingIndicator();
+
+        let text = item.reply;
+        if(item.link){
+            text += `<br><a href="${item.link}" target="_blank">Open Link</a>`;
+        }
+
+        addBotMessage(text);
+
+    }, 800);
+}
+
+/* INSIGHTS */
+function handleInsights(){
+
+    addUserMessage("I want insights");
+
+    showTypingIndicator();
+
+    setTimeout(() => {
+        removeTypingIndicator();
+
+        addBotMessage(`
+            <b>Insights</b><br><br>
+
+            <button class="sub-btn" onclick="openInsight('case')">Case Studies</button>
+            <button class="sub-btn" onclick="openInsight('blog')">Blog</button>
+            <button class="sub-btn" onclick="openInsight('mag')">Magazine</button>
+            <button class="sub-btn" onclick="openInsight('report')">Ungraded Report</button>
+        `);
+
+    }, 800);
+}
+
+/* INSIGHT ROUTES */
+function openInsight(type){
+
+    const map = {
+        case: { label: "Case Studies", url: "https://www.strengthsmasters.com/case-studies/" },
+        blog: { label: "Blog", url: "https://www.strengthsmasters.com/blog/" },
+        mag: { label: "Magazine", url: "https://www.strengthsmasters.com/vibe-and-hustle/" },
+        report: { label: "Ungraded Report", url: "https://www.strengthsmasters.com/ungraded/" }
+    };
+
+    const item = map[type];
+
+    addUserMessage(item.label);
+
+    showTypingIndicator();
+
+    setTimeout(() => {
+        removeTypingIndicator();
+
+        addBotMessage(`${item.label} loaded.<br><a href="${item.url}" target="_blank">Open</a>`);
+    }, 800);
+}
+
+/* USER MESSAGE */
 function addUserMessage(text){
 
-    const msg = { role: "user", text };
-
-    chatHistory.push(msg);
+    chatHistory.push({ role: "user", text });
 
     const div = document.createElement("div");
     div.className = "user-message";
     div.textContent = text;
 
     chatMessages.appendChild(div);
-
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+/* BOT MESSAGE */
 function addBotMessage(text){
 
-    const msg = { role: "bot", text };
-
-    chatHistory.push(msg);
+    chatHistory.push({ role: "bot", text });
 
     const div = document.createElement("div");
     div.className = "bot-message";
-    div.textContent = text;
+    div.innerHTML = text;
 
     chatMessages.appendChild(div);
-
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-/* SEND */
+/* SEND MESSAGE */
 async function sendMessage(){
 
     const text = userInput.value.trim();
     if (!text) return;
 
     addUserMessage(text);
-    userInput.value = "";
 
+    userInput.value = "";
     sendBtn.disabled = true;
     userInput.disabled = true;
 
+    showTypingIndicator();
+
     try {
 
-        const response = await fetch(API_URL, {
+        const res = await fetch(API_URL, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                question: text,
-                history: chatHistory
-            })
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: text })
         });
 
-        const data = await response.json();
+        const data = await res.json();
 
+        removeTypingIndicator();
         addBotMessage(data.answer);
 
-    } catch (err) {
-
-        addBotMessage("Something went wrong. Please try again.");
-
-        console.error(err);
-
-    } finally {
-
-        sendBtn.disabled = false;
-        userInput.disabled = false;
-        userInput.focus();
+    } catch (e) {
+        removeTypingIndicator();
+        addBotMessage("Error connecting to server.");
     }
+
+    sendBtn.disabled = false;
+    userInput.disabled = false;
 }
 
-/* EVENTS */
 sendBtn.addEventListener("click", sendMessage);
 
 userInput.addEventListener("keypress", (e) => {
