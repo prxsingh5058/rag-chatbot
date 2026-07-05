@@ -31,7 +31,7 @@ class RAGSearch:
         else:
             self.vectorstore.load()
 
-        groq_api_key = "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"
+        groq_api_key = os.getenv("GROQ_API_KEY")
 
         self.llm = ChatGroq(
             groq_api_key=groq_api_key,
@@ -59,10 +59,24 @@ class RAGSearch:
         if not context:
             return "No relevant documents found."
 
-        prompt = (
-            f"Summarize the following context for the query: '{query}'\n\n"
-            f"Context:\n{context}"
-        )
+        prompt = f"""
+            You are the Strengths Masters assistant.
+
+            Answer the user's question only using the provided context.
+
+            If the answer is not present in the context, say:
+
+            "I couldn't find reliable information about that. Please book a call with our team."
+
+            Question:
+            {query}
+
+            Context:
+            {context}
+            """
+        print("\n===== RETRIEVED CONTEXT =====")
+        print(context[:3000])  # first 3000 chars
+        print("\n=============================\n")
 
         response = self.llm.invoke([prompt])
 
