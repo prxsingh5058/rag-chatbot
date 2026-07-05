@@ -1,195 +1,156 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Strengths Masters Assistant</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
+<title>Strengths Masters Assistant</title>
 
-        body {
-            font-family: Arial, sans-serif;
-        }
+<style>
 
-        /* Chat button */
-        #chat-button {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
 
-            width: 70px;
-            height: 70px;
+/* Floating button */
+#chat-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
 
-            border: none;
-            border-radius: 50%;
+    width: 60px;
+    height: 60px;
 
-            background: #0F766E;
-            color: white;
+    border: none;
+    border-radius: 50%;
 
-            font-size: 30px;
-            cursor: pointer;
-        }
+    background: #0F766E;
+    color: white;
 
-        /* Window */
-        #chat-window {
-            position: fixed;
-            bottom: 100px;
-            right: 20px;
+    font-size: 26px;
+    cursor: pointer;
 
-            width: 380px;
-            height: 600px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
 
-            background: white;
+/* Chat window */
+#chat-window {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
 
-            border: 1px solid #ccc;
-            border-radius: 15px;
+    width: 380px;
+    height: 600px;
 
-            display: none;
+    background: white;
 
-            overflow: hidden;
-        }
+    border-radius: 16px;
 
-        /* Header */
-        #chat-header {
-            padding: 15px;
-            font-weight: bold;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
 
-            background: #0F766E;
-            color: white;
-        }
+    display: none;
+    overflow: hidden;
+}
 
-        /* Messages */
-        #chat-messages {
-            height: 420px;
+/* Header */
+#chat-header {
+    padding: 14px;
+    background: #0F766E;
+    color: white;
+    font-weight: bold;
+}
 
-            overflow-y: auto;
+/* Messages */
+#chat-messages {
+    height: 420px;
+    overflow-y: auto;
 
-            padding: 15px;
+    padding: 15px;
 
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
-        .bot-message {
-            background: #F3F4F6;
+.bot-message {
+    background: #F3F4F6;
+    padding: 10px;
+    border-radius: 12px;
+    max-width: 85%;
+}
 
-            padding: 10px;
+.user-message {
+    background: #14B8A6;
+    color: white;
 
-            border-radius: 12px;
+    padding: 10px;
+    border-radius: 12px;
 
-            max-width: 85%;
-        }
+    max-width: 85%;
+    align-self: flex-end;
+}
 
-        .user-message {
-            background: #14B8A6;
-            color: white;
+/* Input */
+#input-area {
+    display: flex;
+    gap: 8px;
 
-            padding: 10px;
+    padding: 10px;
+    border-top: 1px solid #eee;
+}
 
-            border-radius: 12px;
+#user-input {
+    flex: 1;
 
-            max-width: 85%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
 
-            align-self: flex-end;
-        }
+#send-btn {
+    background: #0F766E;
+    color: white;
 
-        /* Input */
-        #input-area {
-            display: flex;
+    border: none;
+    padding: 10px 14px;
 
-            gap: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
 
-            padding: 10px;
+/* Mobile */
+@media (max-width: 480px) {
 
-            border-top: 1px solid #eee;
-        }
+    #chat-window {
+        width: 95vw;
+        height: 80vh;
+        right: 2.5vw;
+    }
 
-        #user-input {
-            flex: 1;
+}
 
-            padding: 8px;
-
-            border: 1px solid #ccc;
-            border-radius: 8px;
-        }
-
-        #send-btn {
-            background: #0F766E;
-            color: white;
-
-            border: none;
-
-            padding: 8px 12px;
-
-            border-radius: 8px;
-
-            cursor: pointer;
-        }
-
-        #send-btn:disabled,
-        #user-input:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        /* typing dots */
-        .typing {
-            display: flex;
-            gap: 4px;
-            align-items: center;
-        }
-
-        .dot {
-            width: 6px;
-            height: 6px;
-            background: #666;
-            border-radius: 50%;
-            animation: blink 1.2s infinite ease-in-out;
-        }
-
-        .dot:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .dot:nth-child(3) {
-            animation-delay: 0.4s;
-        }
-
-        @keyframes blink {
-            0%, 80%, 100% { opacity: 0.2; }
-            40% { opacity: 1; }
-        }
-
-    </style>
+</style>
 </head>
 
 <body>
 
-<!-- CHAT WINDOW -->
+<!-- CHAT -->
 <div id="chat-window">
 
     <div id="chat-header">
         Strengths Masters Assistant
     </div>
 
-    <div id="chat-messages">
-
-        <div class="bot-message">
-            Hello! Welcome to Strengths Masters. Ask me anything.
-        </div>
-
-    </div>
+    <div id="chat-messages"></div>
 
     <div id="input-area">
-
-        <input type="text" id="user-input" placeholder="Type your question...">
-
+        <input id="user-input" placeholder="Ask something...">
         <button id="send-btn">Send</button>
-
     </div>
 
 </div>
 
-<!-- FLOAT BUTTON -->
 <button id="chat-button">💬</button>
 
 <script>
@@ -202,79 +163,73 @@ const chatMessages = document.getElementById("chat-messages");
 const userInput = document.getElementById("user-input");
 const sendBtn = document.getElementById("send-btn");
 
-let isLoading = false;
+/* CHAT HISTORY */
+let chatHistory = [];
 
-/* OPEN CHAT */
+/* OPEN / CLOSE */
 chatButton.addEventListener("click", () => {
 
-    chatWindow.style.display =
-        chatWindow.style.display === "block"
-        ? "none"
-        : "block";
+    const isOpen =
+        chatWindow.style.display === "block";
 
-    if(chatWindow.style.display === "block"){
-        userInput.focus();
+    chatWindow.style.display =
+        isOpen ? "none" : "block";
+
+    if (!isOpen && chatMessages.children.length === 0) {
+
+        addBotMessage(
+            "Hello! Welcome to Strengths Masters. How can we help you?"
+        );
     }
+
+    if (!isOpen) userInput.focus();
 
 });
 
-/* USER MESSAGE */
+/* UI HELPERS */
 function addUserMessage(text){
+
+    const msg = { role: "user", text };
+
+    chatHistory.push(msg);
+
     const div = document.createElement("div");
     div.className = "user-message";
     div.textContent = text;
+
     chatMessages.appendChild(div);
+
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-/* BOT MESSAGE */
 function addBotMessage(text){
+
+    const msg = { role: "bot", text };
+
+    chatHistory.push(msg);
+
     const div = document.createElement("div");
     div.className = "bot-message";
     div.textContent = text;
+
     chatMessages.appendChild(div);
+
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-/* TYPING INDICATOR */
-function addTypingIndicator(){
-    const div = document.createElement("div");
-    div.className = "bot-message typing";
-    div.innerHTML = `
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-    `;
-    div.id = "typing";
-    chatMessages.appendChild(div);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-/* REMOVE TYPING */
-function removeTyping(){
-    const typing = document.getElementById("typing");
-    if(typing) typing.remove();
-}
-
-/* SEND MESSAGE */
+/* SEND */
 async function sendMessage(){
 
-    if(isLoading) return;
-
     const text = userInput.value.trim();
-    if(!text) return;
-
-    isLoading = true;
+    if (!text) return;
 
     addUserMessage(text);
     userInput.value = "";
 
-    userInput.disabled = true;
     sendBtn.disabled = true;
+    userInput.disabled = true;
 
-    addTypingIndicator();
-
-    try{
+    try {
 
         const response = await fetch(API_URL, {
             method: "POST",
@@ -282,25 +237,25 @@ async function sendMessage(){
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                question: text
+                question: text,
+                history: chatHistory
             })
         });
 
         const data = await response.json();
 
-        removeTyping();
         addBotMessage(data.answer);
 
-    }catch(err){
+    } catch (err) {
 
-        removeTyping();
-        addBotMessage("Server error. Please try again.");
+        addBotMessage("Something went wrong. Please try again.");
 
-    }finally{
+        console.error(err);
 
-        isLoading = false;
-        userInput.disabled = false;
+    } finally {
+
         sendBtn.disabled = false;
+        userInput.disabled = false;
         userInput.focus();
     }
 }
@@ -309,9 +264,7 @@ async function sendMessage(){
 sendBtn.addEventListener("click", sendMessage);
 
 userInput.addEventListener("keypress", (e) => {
-    if(e.key === "Enter"){
-        sendMessage();
-    }
+    if (e.key === "Enter") sendMessage();
 });
 
 </script>
