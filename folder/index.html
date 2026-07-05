@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Strengths Masters Assistant</title>
+    <title>Strengths Masters Demo</title>
 
     <style>
 
@@ -9,7 +9,7 @@
             font-family: Arial, sans-serif;
         }
 
-        /* Floating button */
+        /* Chat button */
         #chat-button {
             position: fixed;
             bottom: 20px;
@@ -28,7 +28,7 @@
             cursor: pointer;
         }
 
-        /* Chat window */
+        /* Window */
         #chat-window {
             position: fixed;
             bottom: 100px;
@@ -56,34 +56,9 @@
             color: white;
         }
 
-        /* Quick actions */
-        #quick-actions {
-            padding: 10px;
-
-            border-bottom: 1px solid #eee;
-
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .quick-btn {
-            border: none;
-
-            background: #CCFBF1;
-            color: #0F766E;
-
-            padding: 6px 10px;
-
-            border-radius: 20px;
-
-            cursor: pointer;
-            font-size: 12px;
-        }
-
         /* Messages */
         #chat-messages {
-            height: 380px;
+            height: 420px;
 
             overflow-y: auto;
 
@@ -117,7 +92,7 @@
             align-self: flex-end;
         }
 
-        /* Input area */
+        /* Input */
         #input-area {
             display: flex;
 
@@ -155,118 +130,124 @@
 
 <body>
 
-    <div id="chat-window">
+<!-- CHAT WINDOW -->
+<div id="chat-window">
 
-        <div id="chat-header">
-            Strengths Masters Assistant
-        </div>
+    <div id="chat-header">
+        Strengths Masters Assistant
+    </div>
 
-        <div id="quick-actions">
+    <div id="chat-messages">
 
-            <button class="quick-btn">Students</button>
-            <button class="quick-btn">Organisations</button>
-            <button class="quick-btn">Insights</button>
-            <button class="quick-btn">Contact</button>
-            <button class="quick-btn">Policies</button>
-
-        </div>
-
-        <div id="chat-messages">
-
-            <div class="bot-message">
-                Hello! Welcome to Strengths Masters.
-            </div>
-
-        </div>
-
-        <!-- INPUT -->
-        <div id="input-area">
-
-            <input type="text" id="user-input" placeholder="Type your question...">
-
-            <button id="send-btn">Send</button>
-
+        <div class="bot-message">
+            Hello! Welcome to Strengths Masters. Ask me anything.
         </div>
 
     </div>
 
-    <button id="chat-button">💬</button>
+    <div id="input-area">
 
-    <script>
+        <input type="text" id="user-input" placeholder="Type your question...">
 
-        const chatButton =
-            document.getElementById("chat-button");
+        <button id="send-btn">Send</button>
 
-        const chatWindow =
-            document.getElementById("chat-window");
+    </div>
 
-        const chatMessages =
-            document.getElementById("chat-messages");
+</div>
 
-        const userInput =
-            document.getElementById("user-input");
+<!-- FLOAT BUTTON -->
+<button id="chat-button">💬</button>
 
-        const sendBtn =
-            document.getElementById("send-btn");
+<script>
 
-        /* OPEN & CLOSE CHAT */
-        chatButton.addEventListener("click", () => {
+const API_URL = "http://127.0.0.1:8000/chat";
 
-            if (chatWindow.style.display === "none") {
-                chatWindow.style.display = "block";
-            } else {
-                chatWindow.style.display = "none";
-            }
+const chatButton = document.getElementById("chat-button");
+const chatWindow = document.getElementById("chat-window");
+const chatMessages = document.getElementById("chat-messages");
+const userInput = document.getElementById("user-input");
+const sendBtn = document.getElementById("send-btn");
 
+/* OPEN / CLOSE */
+chatButton.addEventListener("click", () => {
+
+    chatWindow.style.display =
+        chatWindow.style.display === "none"
+        ? "block"
+        : "none";
+
+});
+
+/* UI HELPERS */
+function addUserMessage(text){
+    const div = document.createElement("div");
+    div.className = "user-message";
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function addBotMessage(text){
+    const div = document.createElement("div");
+    div.className = "bot-message";
+    div.innerHTML = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+/* SEND TO FASTAPI */
+async function sendMessage(){
+
+    const text = userInput.value.trim();
+    if(!text) return;
+
+    addUserMessage(text);
+    userInput.value = "";
+
+    // loading state
+    const loadingId = document.createElement("div");
+    loadingId.className = "bot-message";
+    loadingId.textContent = "Thinking...";
+    chatMessages.appendChild(loadingId);
+
+    try{
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: text
+            })
         });
 
+        const data = await response.json();
 
-        function addUserMessage(text) {
+        loadingId.remove();
 
-            const div = document.createElement("div");
-            div.className = "user-message";
-            div.textContent = text;
-            chatMessages.appendChild(div);
+        addBotMessage(data.answer);
 
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
+    }catch(err){
 
-        function addBotMessage(text) {
+        loadingId.remove();
 
-            const div = document.createElement("div");
-            div.className = "bot-message";
-            div.textContent = text;
-            chatMessages.appendChild(div);
+        addBotMessage("Server error. Please try again.");
 
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
+        console.error(err);
+    }
+}
 
-        /* SEND MESSAGE */
-        function sendMessage() {
+/* EVENTS */
+sendBtn.addEventListener("click", sendMessage);
 
-            const text = userInput.value.trim();
+userInput.addEventListener("keypress", (e) => {
+    if(e.key === "Enter"){
+        sendMessage();
+    }
+});
 
-            if (!text) return;
-
-            addUserMessage(text);
-
-            userInput.value = "";
-
-            // demo reply
-            setTimeout(() => {
-                addBotMessage("Got it. (Backend not connected yet)");
-            }, 600);
-        }
-
-        sendBtn.addEventListener("click", sendMessage);
-
-        userInput.addEventListener("keypress", (e) => {
-            if (e.key === "Enter") {
-                sendMessage();
-            }
-        });
-
-    </script>
+</script>
 
 </body>
 </html>
