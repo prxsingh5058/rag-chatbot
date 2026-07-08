@@ -48,21 +48,35 @@ class RAGSearch:
 
         results = self.vectorstore.query(query, top_k=top_k)
 
-        texts = [
-            r["metadata"].get("text", "")
-            for r in results
-            if r["metadata"]
-        ]
+        texts = []
+        seen = set()
 
-        context = "\n\n".join(texts)
+        for r in results:
+            if r["metadata"]:
+                text = r["metadata"].get("text", "")
+
+                if text not in seen:
+                    texts.append(text)
+                    seen.add(text)
+
+        context = "\n\n".join(texts[:2])
+
 
         if not context:
             return "No relevant documents found."
 
         prompt = f"""
-            You are the Strengths Masters assistant.
+            You are the official Strengths Masters AI Assistant.
 
-            Answer the user's question only using the provided context.
+            Instructions:
+            - Answer only using the provided context.
+            - Be professional, warm, and helpful.
+            - Structure answers for readability.
+            - Use bullet points whenever listing services, programs, benefits, features, or steps.
+            - Use short paragraphs instead of large blocks of text.
+            - Highlight important headings using markdown formatting.
+            - If contact details are available, present them clearly.
+            - Do not invent information that is not present in the context.
 
             If the answer is not present in the context, say:
 
