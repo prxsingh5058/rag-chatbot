@@ -31,7 +31,7 @@ body {
     border: none;
     border-radius: 50%;
 
-    background: linear-gradient(135deg, #0F766E, #14B8A6);
+    background: linear-gradient(135deg, #084a3acb, #62c9bf);
 
     color: white;
 
@@ -39,7 +39,7 @@ body {
 
     cursor: pointer;
 
-    box-shadow: 0 8px 24px rgba(15,118,110,0.30);
+    box-shadow: 0 8px 24px rgba(10, 83, 77, 0.3);
 
     transition: all 0.25s ease;
 }
@@ -241,6 +241,10 @@ body {
     text-decoration: underline;
 }
 
+.bot-message {
+    animation: messageAppear 0.35s ease;
+}
+
 .user-message {
     background: #0F766E;
 
@@ -256,6 +260,8 @@ body {
 
     font-size: 14px;
     line-height: 1.5;
+
+    animation: messageAppear 0.35s ease;
 }
 
 /* INPUT */
@@ -335,24 +341,50 @@ body {
 
 .typing span {
     display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 3px;
-    background: #888;
+
+    width: 8px;
+    height: 8px;
+
+    margin-right: 4px;
+
+    background: #14B8A6;
+
     border-radius: 50%;
-    animation: blink 1.2s infinite ease-in-out;
+
+    animation: bounce 0.6s infinite ease-in-out;
 }
 
 .typing span:nth-child(2) {
-    animation-delay: 0.2s;
+    animation-delay: 0.1s;
 }
 .typing span:nth-child(3) {
-    animation-delay: 0.4s;
+    animation-delay: 0.2s;
 }
 
-@keyframes blink {
-    0%, 80%, 100% { opacity: 0.2; }
-    40% { opacity: 1; }
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    40% {
+        transform: translateY(-3px);
+        opacity: 1;
+    }
+}
+
+@keyframes messageAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
 }
 
 </style>
@@ -362,7 +394,7 @@ body {
 
 <div id="chat-window">
 
-    <div id="chat-header">✨ Strengths-Bot</div>
+    <div id="chat-header">🤖 Strengths Masters Assistant</div>
 
     <div id="chat-messages"></div>
 
@@ -430,7 +462,11 @@ function showTypingIndicator() {
     `;
 
     chatMessages.appendChild(div);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    chatMessages.scrollTo({
+        top: chatMessages.scrollHeight,
+        behavior: "smooth"
+    });
 }
 
 function removeTypingIndicator() {
@@ -554,7 +590,11 @@ function addUserMessage(text){
     div.textContent = text;
 
     chatMessages.appendChild(div);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    chatMessages.scrollTo({
+        top: chatMessages.scrollHeight,
+        behavior: "smooth"
+    });
 }
 
 /* BOT MESSAGE */
@@ -572,7 +612,11 @@ function addBotMessage(text){
     }
 
     chatMessages.appendChild(div);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    chatMessages.scrollTo({
+        top: chatMessages.scrollHeight,
+        behavior: "smooth"
+    });
 }
 
 /* SEND MESSAGE */
