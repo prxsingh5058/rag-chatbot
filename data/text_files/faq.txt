@@ -17,9 +17,6 @@ A: Strengths Masters offers strengths-based development programs for students to
 Q: What programs does Strengths Masters offer for organizations?
 A: Strengths Masters offers leadership and talent development programs designed to help organizations build stronger managers, develop high-potential employees, and improve overall team performance. Key programs include the First-Time Managers Program, which focuses on essential management skills such as role modeling, goal setting, accountability, feedback, and coaching; the Strengths-Based Leadership Program for High-Potential Employees, which helps emerging leaders leverage their natural strengths for greater impact; and the Strengths-Based Leadership Program for Middle-Level Managers, which helps managers apply their strengths to leadership, communication, decision-making, and team management. Organizations also receive access to assessments, learning resources, management tools, and optional AI-powered workforce insights through ZancoAI to support employee engagement and retention.
 
-Q: Do you offer workshops?
-A: Yes, Strengths Masters offers workshops and training programs based on behavioural science and strengths development.
-
 Q: What is Strengths Masters?
 A: Strengths Masters is a behavioural science and strengths-development company that helps students, professionals, managers, leaders, and organisations discover and develop their natural talents through coaching, assessments, leadership development, and consulting solutions.
 
@@ -31,3 +28,36 @@ A: Strengths Masters helps individuals and organisations identify strengths, dev
 
 Q: Who are you?
 A: I am the Strengths Masters AI Assistant. I help answer questions about Strengths Masters services, programs, assessments, workshops, leadership development solutions, and research resources.
+
+Q: Tell me more about Strengths Masters.
+A: Strengths Masters is a behavioural science and strengths-development company that helps students, professionals, managers, leaders, and organisations discover and develop their natural talents. Through coaching, assessments, leadership development programs, workshops, and consulting solutions, Strengths Masters helps people improve performance, leadership effectiveness, employee engagement, and long-term growth.
+
+Q: Tell me about Strengths Masters.
+A: Strengths Masters is a behavioural science and strengths-development company that helps students, professionals, managers, leaders, and organisations discover and develop their natural talents through coaching, assessments, leadership development programs, workshops, and consulting solutions.
+
+Q: What is Strengths Masters?
+A: Strengths Masters is a behavioural science and strengths-development company that helps individuals and organisations identify strengths, improve performance, develop leadership capability, and support long-term growth.
+
+Q: What does Strengths Masters do?
+A: Strengths Masters provides strengths-based coaching, behavioural science solutions, leadership development programs, psychometric assessments, workshops, and organisational consulting services for students, professionals, managers, and organisations.
+
+Q: Who are Strengths Masters?
+A: Strengths Masters is a strengths-development and behavioural science organisation focused on helping people discover their natural talents, improve performance, and achieve meaningful personal and professional growth.
+
+Q: Why should I choose Strengths Masters?
+A: Strengths Masters combines behavioural science, strengths-based development, coaching, assessments, and leadership development programs to help individuals and organisations unlock potential, improve effectiveness, and achieve sustainable growth.
+
+Q: What makes Strengths Masters different?
+A: Strengths Masters focuses on identifying and developing natural strengths rather than concentrating only on weaknesses. Its programs use behavioural science, assessments, coaching, and practical development frameworks to help individuals and organisations achieve better outcomes.
+
+Q: Can Strengths Masters help individuals?
+A: Yes. Strengths Masters supports students, professionals, managers, and leaders through strengths-based coaching, assessments, personal development programs, and leadership development solutions.
+
+Q: Can Strengths Masters help organisations?
+A: Yes. Strengths Masters helps organisations develop managers, strengthen leadership pipelines, improve employee engagement, enhance team performance, and support talent retention through leadership development programs, assessments, workshops, and workforce solutions.
+
+Q: What industries does Strengths Masters work with?
+A: Strengths Masters works with individuals, educational institutions, managers, HR teams, learning and development teams, and organisations seeking leadership, talent, and strengths-development solutions.
+
+Q: What expertise does Strengths Masters have?
+A: Strengths Masters specialises in behavioural science, strengths-based development, leadership development, coaching, psychometric assessments, organisational consulting, employee engagement, and talent development.
