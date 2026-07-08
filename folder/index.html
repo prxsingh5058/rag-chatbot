@@ -262,7 +262,17 @@ chatButton.addEventListener("click", () => {
     chatWindow.style.display = isOpen ? "none" : "block";
 
     if (!isOpen && chatMessages.children.length === 0) {
-        addBotMessage("Hello! Welcome to Strengths Masters. How can we help you?");
+        addBotMessage(`Hello! 👋
+        Welcome to Strengths Masters.
+
+    I can help you with:
+
+    • Understanding Our Programs
+    • Navigation  
+    • Strengths-Based Coaching  
+    • Any Other Information  
+
+    How can I help you today?`);
     }
 
     if (!isOpen) userInput.focus();
@@ -296,17 +306,19 @@ function handleQuickAction(type){
     const data = {
         students: {
             msg: "I want student information.",
-            reply: "Here are student programs and services.",
+            reply: "🎓 **Programs for Students**\n\nStrengths Masters helps students understand their unique strengths, build confidence, and develop the skills needed for academic success, career readiness, and personal growth.\n\nOur student-focused programs combine strengths discovery, behavioural insights, and practical development activities to help students unlock their potential.\n\nExplore our Programs for Students:",
             link: "https://www.strengthsmasters.com/strengths-for-students/"
         },
+
         org: {
             msg: "I want organisational solutions.",
-            reply: "Here are our organisational offerings.",
+            reply: "🏢 **Solutions for Organisations**\n\nStrengths Masters partners with organisations to develop stronger leaders, improve team effectiveness, and create high-performing workplace cultures.\n\nOur programs support managers, emerging leaders, and professionals through strengths-based learning, workshops, assessments, and leadership development experiences.\n\nExplore our Organisational Solutions:",
             link: "https://www.strengthsmasters.com/strengths-for-organisations/"
         },
+
         contact: {
             msg: "I want to contact support.",
-            reply: "You can contact us here.",
+            reply: "📩 **Connect with Strengths Masters**\n\nOur team would be happy to help you with program details, consultations, partnerships, or any questions you may have.\n\nContact us through our official email: neelam@strengthsmasters.com\n\n**Book a Call**\n\nYou can reach out to us or schedule a conversation through our contact page:\n\nExplore Contact Information:",
             link: "https://www.strengthsmasters.com/contact-us/"
         },
         policies: {
@@ -325,8 +337,21 @@ function handleQuickAction(type){
         removeTypingIndicator();
 
         let text = item.reply;
+
         if(item.link){
-            text += `<br><a href="${item.link}" target="_blank">Open Link</a>`;
+            let linkText = "Learn More →";
+
+            if(type === "students"){
+                linkText = "Explore Page for Students →";
+            }
+            else if(type === "org"){
+                linkText = "Explore Organisational Solutions →";
+            }
+            else if(type === "contact"){
+                linkText = "Visit Contact Page →";
+            }
+
+            text += `<br><br><a href="${item.link}" target="_blank">${linkText}</a>`;
         }
 
         addBotMessage(text);
@@ -345,15 +370,17 @@ function handleInsights(){
         removeTypingIndicator();
 
         addBotMessage(`
-            <b>Insights</b><br><br>
+            <b>💡 Insights & Resources</b><br><br>
 
-            <button class="sub-btn" onclick="openInsight('case')">Case Studies</button>
-            <button class="sub-btn" onclick="openInsight('blog')">Blog</button>
-            <button class="sub-btn" onclick="openInsight('mag')">Magazine</button>
-            <button class="sub-btn" onclick="openInsight('report')">Ungraded Report</button>
+            Explore Strengths Masters' latest resources, research, and learning materials to discover insights on strengths, leadership, behavioural science, and personal development.<br><br>
+
+            <button class="sub-btn" onclick="openInsight('case')">📚 Case Studies</button>
+            <button class="sub-btn" onclick="openInsight('blog')">✍️ Blogs</button>
+            <button class="sub-btn" onclick="openInsight('mag')">📰 Magazine</button>
+            <button class="sub-btn" onclick="openInsight('report')">📄 Ungraded Report</button>
         `);
+         }, 800);
 
-    }, 800);
 }
 
 /* INSIGHT ROUTES */
@@ -375,7 +402,7 @@ function openInsight(type){
     setTimeout(() => {
         removeTypingIndicator();
 
-        addBotMessage(`${item.label} loaded.<br><a href="${item.url}" target="_blank">Open</a>`);
+        addBotMessage(`**${item.label}**<br><br>You can explore this resource here:<br><br><a href="${item.url}" target="_blank">View ${item.label} →</a>`);
     }, 800);
 }
 
@@ -400,7 +427,11 @@ function addBotMessage(text){
     const div = document.createElement("div");
     div.className = "bot-message";
 
-    div.innerHTML = marked.parse(text);
+    if (text.includes("<button")) {
+        div.innerHTML = text;
+    } else {
+        div.innerHTML = marked.parse(text);
+    }
 
     chatMessages.appendChild(div);
     chatMessages.scrollTop = chatMessages.scrollHeight;
