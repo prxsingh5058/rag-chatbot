@@ -65,8 +65,24 @@ body {
 
     box-shadow: 0 10px 30px rgba(0,0,0,0.15);
 
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(20px) scale(0.98);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s;
+
     overflow: hidden;
+}
+
+#chat-window.open {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0) scale(1);
 }
 
 /* HEADER */
@@ -374,9 +390,9 @@ let chatHistory = [];
 /* OPEN CHAT */
 chatButton.addEventListener("click", () => {
 
-    const isOpen = chatWindow.style.display === "block";
+    const isOpen = chatWindow.classList.contains("open");
 
-    chatWindow.style.display = isOpen ? "none" : "block";
+    chatWindow.classList.toggle("open");
 
     if (!isOpen && chatMessages.children.length === 0) {
         addBotMessage(`
