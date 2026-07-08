@@ -1,7 +1,10 @@
-from src.data_loader import load_all_documents
 from src.vectorstore import FaissVectorStore
 from src.search import RAGSearch
-from src.intent_router import route_query
+
+
+def chat(user_input, rag_search):
+    return rag_search.search_and_summarize(user_input, top_k=3)
+
 
 if __name__ == "__main__":
 
@@ -18,14 +21,4 @@ if __name__ == "__main__":
         if user_input.lower() == "exit":
             break
 
-        response = chat(user_input, rag_search)
-        print("Bot:", response)
-
-    rag_search=RAGSearch()
-   
-   def chat(user_input, rag_search):
-    return route_query(
-        user_input,
-        rag_pipeline=lambda q: rag_search.search_and_summarize(q, top_k=3)
-    )
-  
+        

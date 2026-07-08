@@ -51,7 +51,6 @@ def load_all_documents(data_dir: str) -> List[Any]:
                 f"[ERROR] Failed to load PDF "
                 f"{pdf_file}: {e}"
             )
-    return documents
         
     # TXT files
     txt_files = list(data_path.glob("**/*.txt"))
