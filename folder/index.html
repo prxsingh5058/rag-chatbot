@@ -6,6 +6,8 @@
 
 <title>Strengths Masters Demo</title>
 
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
 <style>
 
 body {
@@ -102,6 +104,32 @@ body {
     padding: 10px;
     border-radius: 12px;
     max-width: 85%;
+}
+
+.bot-message h1,
+.bot-message h2,
+.bot-message h3 {
+    margin-top: 0;
+    color: #0F766E;
+}
+
+.bot-message ul {
+    padding-left: 20px;
+    margin: 8px 0;
+}
+
+.bot-message p {
+    margin: 6px 0;
+}
+
+.bot-message a {
+    color: #0F766E;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bot-message a:hover {
+    text-decoration: underline;
 }
 
 .user-message {
@@ -371,7 +399,8 @@ function addBotMessage(text){
 
     const div = document.createElement("div");
     div.className = "bot-message";
-    div.innerHTML = text;
+
+    div.innerHTML = marked.parse(text);
 
     chatMessages.appendChild(div);
     chatMessages.scrollTop = chatMessages.scrollHeight;
