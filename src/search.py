@@ -103,6 +103,10 @@ class RAGSearch:
             - Do not mention missing contact information unless the user specifically asks for contact details.
             - Never write placeholders such as "[Not provided]", "[Unknown]", or similar.
 
+            -If the question is unrelated to Strengths Masters, politely explain that you are a Strengths Masters assistant and guide the user back to topics such as programs, coaching, assessments, leadership development, resources, and contact information.
+
+            -Do not recommend booking a call for unrelated questions.
+
             Formatting:
 
             - For company descriptions, start with a short overview paragraph.
