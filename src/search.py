@@ -42,11 +42,52 @@ class RAGSearch:
 
     def search_and_summarize(
         self,
-        query: str,
-        top_k: int = 5
+        query: str
     ) -> str:
 
-        results = self.vectorstore.query(query, top_k=top_k)
+        query_lower = query.lower()
+
+        greetings = {
+            "hi",
+            "hello",
+            "hey",
+            "good morning",
+            "good afternoon",
+            "good evening"
+         }
+
+        if query_lower.strip() in greetings:
+                return "Hello! Welcome to Strengths Masters. How can I help you today?"
+
+        dynamic_top_k = 5
+
+        if len(query.split()) <= 4:
+            dynamic_top_k = 7
+
+        company_keywords = [
+            "strengths masters",
+            "about",
+            "services",
+            "programs",
+            "students",
+            "organisations",
+            "organizations",
+            "contact",
+            "assessment",
+            "leadership",
+            "coaching"
+        ]
+
+        if any(keyword in query_lower for keyword in company_keywords):
+            dynamic_top_k = 8
+
+        results = self.vectorstore.query(
+            query,
+            top_k=dynamic_top_k
+        )
+
+        if not results:
+            return "I couldn't find reliable information about that. Please book a call with our team."
 
         texts = []
         seen = set()
@@ -59,11 +100,11 @@ class RAGSearch:
                     texts.append(text)
                     seen.add(text)
 
-        context = "\n\n".join(texts[:2])
+        context = "\n\n".join(texts[:4])
 
 
         if not context:
-            return "No relevant documents found."
+            return "I couldn't find reliable information about that. Please book a call with our team."
 
         prompt = f"""
             You are the official Strengths Masters AI Assistant.
@@ -121,6 +162,14 @@ class RAGSearch:
             If multiple topics are present in the context,
             focus on the topic most relevant to the user's question.
 
+            When multiple context sections are provided:
+
+            - Prefer FAQ content over reports.
+            - Prefer company information over research findings.
+            - Prefer direct answers over background information.
+            - Ignore context that is unrelated to the user's question.
+            - Use the most relevant section even if it appears later in the context.
+
             ==================================================
             COMPANY INFORMATION PRIORITY
             ==================================================
@@ -161,6 +210,9 @@ class RAGSearch:
             - What are you?
             - Are you a chatbot?
 
+            If both FAQ content and research content are retrieved, 
+            always answer from FAQ content first.
+
             ==================================================
             GREETINGS
             ==================================================
@@ -189,8 +241,6 @@ class RAGSearch:
             - what about students?
             - what about organisations?
             - how does that work?
-
-            Use previous context from the conversation if available.
 
             If the current question is ambiguous and the answer cannot be determined from available context, ask a short clarification question.
 
@@ -277,6 +327,26 @@ class RAGSearch:
             1. Start with a short overview.
             2. Then list key services/programs.
             3. End with a concise summary if appropriate.
+
+            ==================================================
+            PARTIAL MATCH HANDLING
+            ==================================================
+
+            If the context only partially answers the question:
+
+            - Answer only the portion supported by context.
+            - Do not invent missing details.
+            - Do not make assumptions.
+
+            If multiple answers conflict:
+
+            - Prefer FAQ content.
+            - Prefer official company information.
+            - Prefer the most specific answer.
+
+            If no clear answer exists:
+
+            "I couldn't find reliable information about that. Please book a call with our team."
 
             ==================================================
             ANSWER QUALITY CHECK
