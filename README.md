@@ -117,7 +117,7 @@ This makes it easier to open and test the chatbot interface.
 
 Alternatively, you can open the Extensions panel using the keyboard shortcut:
 
-Windows: Ctrl + Shift + X
+Windows: Ctrl + Shift + X, 
 Mac: Cmd + Shift + X
 
 ---
@@ -189,33 +189,22 @@ Start the FastAPI server:
 uvicorn api:app --reload
 ```
 
-If successful, you should see output:
+If the server starts successfully, you should see messages similar to:
 
-INFO:     Application startup complete.
-INFO:     127.0.0.1:57892 - "POST /chat HTTP/1.1" 
-200 OK
+```text
+INFO: Application startup complete.
+INFO: Uvicorn running on http://127.0.0.1:8000
+```
 
-It means the server is running.
-It may take some time. Do not interrupt the process.
+When the chatbot receives a message, additional log entries may appear in the terminal.
 
-Keep this terminal window open while using the chatbot.
+This indicates that the backend is running correctly.
+
+**Note:** The first startup may take some time while the application loads and prepares the knowledge base. Do not close the terminal while the chatbot is in use.
 
 # To Stop the Server:
 
 Press ctrl + c
-
----
-
-# Opening the Chatbot Interface
-
-Once the server is running:
-
-1. Click on the "folder" folder.
-2. Inside it, find a "index.html" file.
-2. Right-click this file in VS Code.
-3. Select **Open with Live Server**.
-
-Your browser should open automatically and display the chatbot interface.
 
 ---
 
