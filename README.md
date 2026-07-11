@@ -171,13 +171,46 @@ Replace `your_api_key_here` with your actual Groq API key.
 
 # Installing Dependencies
 
-Open terminal in the project folder and run:
+This project uses **uv** for dependency management.
+
+## Step 1: Install uv
+
+Open a terminal and run:
 
 ```bash
-pip install -r requirements.txt
+pip install uv
 ```
 
-Wait until all packages are installed successfully.
+## Step 2: Install Project Dependencies
+
+Navigate to the project folder and run:
+
+```bash
+uv sync
+```
+
+This will automatically install all required packages and create the project environment.
+
+The installation may take several minutes depending on your internet connection and system configuration.
+
+## Required Dependencies
+
+The project uses the following major libraries:
+
+- FastAPI
+- Uvicorn
+- LangChain
+- LangChain Community
+- LangChain Groq
+- FAISS
+- ChromaDB
+- Sentence Transformers
+- PyMuPDF
+- PyPDF
+- Python Dotenv
+- Groq
+
+These dependencies are managed automatically through the project's configuration files (`pyproject.toml` and `uv.lock`), so manual installation is not required.
 
 ---
 
