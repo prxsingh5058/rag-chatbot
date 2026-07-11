@@ -1,2 +1,374 @@
 # rag-chatbot
 
+# StrengthsMasters AI Chatbot (RAG-Based)
+
+## Overview
+
+This project is a Retrieval-Augmented Generation (RAG) chatbot developed for StrengthsMasters.
+
+The chatbot answers user questions by searching through company documents, website content, FAQs, and other knowledge sources. It uses semantic search to find relevant information and then generates responses using an AI language model.
+
+---
+
+# Project Structure
+
+```text
+RAG_Bot/
+│
+├── api.py                    # FastAPI API endpoint
+├── main.py
+├── requirements.txt
+├── pyproject.toml
+├── README.md
+├── .env
+│
+├── data/
+│   ├── pdf/                  # PDF documents for the knowledge base
+│   └── text_files/           # Text documents for the knowledge base
+│
+├── faiss_store/
+│   ├── faiss.index           # FAISS vector index
+│   └── metadata.pkl          # Vector store metadata
+│
+├── frontend/
+│   ├── index.html            # Chatbot user interface
+│   ├── style.css             # Frontend styling
+│   └── script.js             # Frontend functionality
+│
+├── src/
+│   ├── app.py                # Builds and manages vector store
+│   ├── data_loader.py        # Loads PDF and TXT files
+│   ├── embedding.py          # Generates document embeddings
+│   ├── vectorstore.py        # FAISS vector database operations
+│   ├── search.py             # Semantic search and response generation
+│   ├── __init__.py
+│   └── __pycache__/
+│
+├── notebook/                 # Development/testing notebooks
+└── .gitignore
+```
+Note: The .venv, __pycache__, and other automatically generated files/folders are not part of the application logic and may differ between systems.
+
+---
+
+# A Note on Project Structure
+
+This project consists of two parts:
+
+## Frontend (User Interface)
+
+The frontend is the chatbot interface that users see and interact with. It is opened using **Live Server**.
+
+**Files:**
+
+```text
+frontend/index.html
+frontend/style.css
+frontend/script.js
+```
+
+## Backend (AI Chatbot)
+
+The backend is the chatbot engine that:
+
+- Receives user questions
+- Searches the knowledge base
+- Retrieves relevant information
+- Generates AI-powered responses
+
+Start the backend using:
+
+```bash
+uvicorn api:app --reload
+```
+
+## Using the Chatbot
+
+For the chatbot to work correctly, both the frontend and backend must be running.
+
+
+# Quick Start
+
+## Step 1: Install Required Software
+
+Before running the project, install:
+
+### 1. Python (Required)
+
+Download and install Python 3.13 or later:
+
+https://www.python.org/downloads/
+
+### 2. Visual Studio Code
+
+Download and install VS Code:
+
+https://code.visualstudio.com/
+
+### 3. Live Server Extension
+
+In VS Code:
+
+1. Open Extensions (Click extensions icon on the left sidebar. Looks like a square)
+2. Search for **Live Server** by Ritwick Dey
+3. Install the extension
+
+This makes it easier to open and test the chatbot interface.
+
+Alternatively, you can open the Extensions panel using the keyboard shortcut:
+
+Windows: Ctrl + Shift + X
+Mac: Cmd + Shift + X
+
+---
+
+# Opening the Project
+
+1. Open Visual Studio Code.
+2. Select **File → Open Folder**.
+3. Open the project folder.
+4. Open a terminal using the Terminal button at the top:
+
+   **Terminal → New Terminal**
+
+---
+
+# Setting Up the API Key
+
+This chatbot uses the Groq API to generate responses.
+
+## Option 1: Free Groq API Key
+
+For testing and light usage, a free Groq account may be sufficient.
+
+## Option 2: Paid Groq API Key
+
+For higher usage volumes, a paid Groq plan may be required.
+
+Create a Groq account and generate an API key:
+
+https://console.groq.com
+
+---
+
+## Create the Environment File
+
+In the project root folder, create a 'file' named:
+
+```text
+.env
+```
+
+Add:
+
+```env
+GROQ_API_KEY=your_api_key_here
+```
+
+Replace `your_api_key_here` with your actual Groq API key.
+
+---
+
+# Installing Dependencies
+
+Open terminal in the project folder and run:
+
+```bash
+pip install -r requirements.txt
+```
+
+Wait until all packages are installed successfully.
+
+---
+
+# Running the Chatbot
+
+Start the FastAPI server:
+
+```bash
+uvicorn api:app --reload
+```
+
+If successful, you should see output:
+
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57892 - "POST /chat HTTP/1.1" 
+200 OK
+
+It means the server is running.
+It may take some time. Do not interrupt the process.
+
+Keep this terminal window open while using the chatbot.
+
+# To Stop the Server:
+
+Press ctrl + c
+
+---
+
+# Opening the Chatbot Interface
+
+Once the server is running:
+
+1. Click on the "folder" folder.
+2. Inside it, find a "index.html" file.
+2. Right-click this file in VS Code.
+3. Select **Open with Live Server**.
+
+Your browser should open automatically and display the chatbot interface.
+
+---
+
+# How the Chatbot Works
+
+Once the server is running:
+
+1. In the VS Code file explorer, open the "frontend" folder.
+2. Locate the index.html file.
+3. Right-click on index.html.
+4. Select Open with Live Server.
+5. Your default web browser should open automatically and display the chatbot interface.
+
+If Open with Live Server is not available, make sure the Live Server extension is installed and restart VS Code if necessary.
+
+---
+
+# Updating the Chatbot Knowledge Base
+
+The chatbot gets its information from the documents stored in the `data` folder.
+
+Whenever new documents are added, existing documents are modified, or documents are removed, the vector database must be rebuilt so the chatbot can use the latest information.
+
+## Adding New PDF Documents
+
+1. Open the `data/pdf` folder.
+2. Copy the new PDF files into this folder.
+
+Example:
+
+```text
+data/pdf/
+├── Company_FAQ.pdf
+├── Strengths_Report.pdf
+└── New_Document.pdf
+```
+
+## Adding New Text Documents
+
+1. Open the `data/text_files` folder.
+2. Copy the new `.txt` files into this folder.
+
+Example:
+
+```text
+data/text_files/
+├── faq.txt
+├── website_content.txt
+└── new_information.txt
+```
+
+## Updating Existing Documents
+
+If information changes:
+
+1. Replace the old PDF or TXT file with the updated version.
+2. Save the updated file in the same folder.
+
+## Removing Documents
+
+If a document should no longer be used by the chatbot:
+
+1. Delete the file from the appropriate folder.
+2. Rebuild the vector database using the steps below.
+
+
+# Updating the Knowledge Base
+
+Whenever documents are added, removed, or modified, the **vector database must be rebuilt.**
+
+### Step 1
+
+1. Locate the folder "faiss_store" in the explorer panel
+2. Delete the following files:
+
+```text
+faiss_store/faiss.index
+faiss_store/metadata.pkl
+```
+
+### Step 2
+
+Start the application again:
+
+```bash
+uvicorn api:app --reload
+```
+
+The application will automatically rebuild the vector database using the updated documents.
+
+### Important
+
+**If the vector database is not rebuilt after changing documents, the chatbot will continue using the old information.**
+
+---
+
+# Security Notes
+
+## API Key Protection
+
+Important:
+
+* Do not share the `.env` file publicly.
+* Do not upload API keys to GitHub.
+* Do not place API keys inside website code.
+* Store API keys only in environment variables.
+* If an API key is accidentally exposed, revoke it and generate a new one.
+
+---
+
+# Current Project Status
+
+This project is a working prototype and proof of concept.
+
+The chatbot currently supports:
+
+* Question answering
+* Semantic search
+* PDF and TXT document processing
+* AI-generated responses
+* Knowledge base updates
+* Frontend chatbot interface
+
+---
+
+# Future Improvements
+
+Possible future enhancements include:
+
+* User authentication
+* Analytics and usage tracking
+* Conversation history
+* Admin dashboard
+* Automatic document uploads
+* Automatic vector database updates
+* Enhanced security and monitoring
+* Production deployment infrastructure
+
+---
+
+# Website Integration
+
+To make the chatbot available on a public website, a developer will need to:
+
+1. Deploy the FastAPI backend to a server or cloud platform.
+2. Configure the website to communicate with the chatbot API.
+3. Securely store the Groq API key.
+4. Maintain and update the knowledge base as needed.
+
+This project provides the chatbot functionality and can serve as the foundation for website integration.
+
+---
+
+# Contact
+
+For questions regarding setup, project structure, or project handover, please contact the project author.

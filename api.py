@@ -23,9 +23,8 @@ class ChatRequest(BaseModel):
 def chat(request: ChatRequest):
 
     answer = rag.search_and_summarize(
-        request.question,
-        top_k=3
-    )
+        request.question
+)
 
     return {
         "answer": answer
