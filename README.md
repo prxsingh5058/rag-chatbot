@@ -95,7 +95,8 @@ Before running the project, install:
 
 ### 1. Python (Required)
 
-Download and install Python 3.13 or later:
+Download and install Python. 
+Python 3.13.x is recommended.
 
 https://www.python.org/downloads/
 
@@ -257,14 +258,26 @@ If Open with Live Server is not available, make sure the Live Server extension i
 
 # Updating the Chatbot Knowledge Base
 
-The chatbot gets its information from the documents stored in the `data` folder.
+**Do this only if you want to update the knowledge base, add or delete documents.** 
 
-Whenever new documents are added, existing documents are modified, or documents are removed, the vector database must be rebuilt so the chatbot can use the latest information.
+The chatbot retrieves information from the documents stored in the `data` directory. Whenever documents are added, updated, or removed, the vector database must be rebuilt to ensure the chatbot uses the latest information.
 
-## Adding New PDF Documents
+The repository includes a pre-built FAISS vector database (faiss_store),
+allowing the chatbot to run immediately after setup.
 
-1. Open the `data/pdf` folder.
-2. Copy the new PDF files into this folder.
+The vector database only needs to be rebuilt when the knowledge base documents change.
+
+---
+
+## Knowledge Base Structure
+
+### PDF Documents
+
+Store PDF files in:
+
+```text
+data/pdf/
+```
 
 Example:
 
@@ -275,10 +288,13 @@ data/pdf/
 └── New_Document.pdf
 ```
 
-## Adding New Text Documents
+### Text Documents
 
-1. Open the `data/text_files` folder.
-2. Copy the new `.txt` files into this folder.
+Store text files in:
+
+```text
+data/text_files/
+```
 
 Example:
 
@@ -289,48 +305,70 @@ data/text_files/
 └── new_information.txt
 ```
 
+---
+
+## Adding New Documents
+
+### Add a PDF
+
+1. Open the `data/pdf` folder.
+2. Copy the new PDF file into the folder.
+
+### Add a Text File
+
+1. Open the `data/text_files` folder.
+2. Copy the new `.txt` file into the folder.
+
+---
+
 ## Updating Existing Documents
 
-If information changes:
+When information changes:
 
-1. Replace the old PDF or TXT file with the updated version.
+1. Replace the existing PDF or TXT file with the updated version.
 2. Save the updated file in the same folder.
+
+---
 
 ## Removing Documents
 
-If a document should no longer be used by the chatbot:
+To remove information from the chatbot:
 
-1. Delete the file from the appropriate folder.
-2. Rebuild the vector database using the steps below.
+1. Delete the corresponding file from the appropriate folder.
+2. Rebuild the vector database by following the steps below.
 
+---
 
-# Updating the Knowledge Base
+# Rebuilding the Vector Database
 
-Whenever documents are added, removed, or modified, the **vector database must be rebuilt.**
+**After adding, updating, or removing documents, the vector database must be rebuilt.**
 
-### Step 1
+## Step 1: Delete Existing Vector Store Files
 
-1. Locate the folder "faiss_store" in the explorer panel
-2. Delete the following files:
+Open the `faiss_store` folder and delete the following files:
 
 ```text
 faiss_store/faiss.index
 faiss_store/metadata.pkl
 ```
 
-### Step 2
+## Step 2: Start the Application
 
-Start the application again:
+Run the following command:
 
 ```bash
 uvicorn api:app --reload
 ```
 
-The application will automatically rebuild the vector database using the updated documents.
+When the application starts, it will automatically process all documents in the `data` folder and create a new vector database.
 
-### Important
+---
 
-**If the vector database is not rebuilt after changing documents, the chatbot will continue using the old information.**
+## Important
+
+Changes made to the documents will **not** be reflected in chatbot responses until the vector database has been rebuilt.
+
+If the vector database is not rebuilt after modifying the knowledge base, the chatbot will continue using outdated information.
 
 ---
 
@@ -390,6 +428,23 @@ To make the chatbot available on a public website, a developer will need to:
 This project provides the chatbot functionality and can serve as the foundation for website integration.
 
 ---
+# How it Works
+
+Documents
+   ↓
+Data Loader
+   ↓
+Chunking
+   ↓
+Embeddings
+   ↓
+FAISS Vector Store
+   ↓
+Semantic Search
+   ↓
+Groq LLM
+   ↓
+Answer
 
 # Contact
 
